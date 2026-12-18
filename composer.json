@@ -13,8 +13,8 @@
         }
     ],
     "require": {
-        "php": "^8.3",
-        "se7enxweb/site-bundle": "^5.0",
+        "php": ">=8.4",
+        "se7enxweb/site-bundle": "6.x-dev",
         "se7enxweb/eztags": "^2.4.24",
         "se7enxweb/ngsymfonytools": "v5.0.x-dev",
         "netgen/ezplatformsearch": "^2.0",
@@ -25,16 +25,11 @@
         "se7enxweb/netgen-ezclasslists": "^2.1.1",
         "netgen/ezchangeclass": "^2.0",
         "netgen/xrowmetadata": "^3.0",
-        "se7enxweb/legacy-bridge": "^5.0.0.0"
+        "se7enxweb/legacy-bridge": "6.x-dev"
     },
     "autoload": {
         "psr-4": {
             "Netgen\\Bundle\\SiteLegacyBundle\\": "bundle/"
-        }
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-5.0.x": "5.0.x-dev"
         }
     }
 }
