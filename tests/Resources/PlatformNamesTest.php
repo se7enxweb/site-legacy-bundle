@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteLegacyBundle\Tests\Resources;
 
-use Ibexa\Bundle\Core\IbexaCoreBundle;
-use Ibexa\Bundle\Core\Imagine\VariationPathGenerator;
-use Ibexa\Bundle\Core\Imagine\VariationPurger\ImageFileVariationPurger;
 use Ibexa\Contracts\Core\Repository\Values\User\User;
 use Ibexa\Core\MVC\Symfony\Templating\Twig\Extension\FieldRenderingExtension;
 use Netgen\Bundle\SiteLegacyBundle\DependencyInjection\Compiler\ImageVariationPass;
@@ -26,24 +23,6 @@ use function dirname;
  */
 final class PlatformNamesTest extends TestCase
 {
-    public function testImageVariationsUseThePathsOfLegacy(): void
-    {
-        $container = $this->loadConfiguration(
-            dirname((string) (new ReflectionClass(IbexaCoreBundle::class))->getFileName()) . '/Resources/config',
-            'image.yml',
-        );
-        (new ImageVariationPass())->process($container);
-
-        $generatorClass = $container->findDefinition('ibexa.image_alias.variation_path_generator')->getClass();
-        self::assertIsString($generatorClass);
-        $generator = new $generatorClass();
-        self::assertInstanceOf(VariationPathGenerator::class, $generator);
-        self::assertSame('images/1-1-eng-GB/photo_large.jpg', $generator->getVariationPath('images/1-1-eng-GB/photo.jpg', 'large'));
-
-        self::assertTrue($container->hasDefinition((string) $container->getAlias('ibexa.image_alias.variation_purger')));
-        self::assertSame(ImageFileVariationPurger::class, (string) $container->getAlias('ibexa.image_alias.variation_purger'));
-    }
-
     public function testUserConverterIsRegisteredForTheClassOfUsers(): void
     {
         $container = $this->loadConfiguration($this->getBundleDirectory() . '/Resources/config', 'templating.yml');

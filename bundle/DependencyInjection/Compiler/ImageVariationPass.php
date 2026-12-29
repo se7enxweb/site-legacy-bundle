@@ -4,27 +4,25 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteLegacyBundle\DependencyInjection\Compiler;
 
-use Ibexa\Bundle\Core\Imagine\VariationPathGenerator\OriginalDirectoryVariationPathGenerator;
-use Ibexa\Bundle\Core\Imagine\VariationPurger\ImageFileVariationPurger;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class ImageVariationPass implements CompilerPassInterface
 {
     /**
-     * Overrides built in image variation purgers and path generators
+     * Overrides built in eZ Platform image variation purgers and path generators
      * to use ones specific for legacy.
      */
     public function process(ContainerBuilder $container): void
     {
         $container->setAlias(
-            'ibexa.image_alias.variation_purger',
-            ImageFileVariationPurger::class,
+            'ezpublish.image_alias.variation_purger',
+            'ezpublish.image_alias.variation_purger.legacy_storage_image_file',
         );
 
         $container->setAlias(
-            'ibexa.image_alias.variation_path_generator',
-            OriginalDirectoryVariationPathGenerator::class,
+            'ezpublish.image_alias.variation_path_generator',
+            'ezpublish.image_alias.variation_path_generator.original_directory',
         );
     }
 }
