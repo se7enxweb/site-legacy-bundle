@@ -69,7 +69,7 @@ class EmbedToHtml5 extends BaseEmbedToHtml5
 
                     $embedContent = $this->fragmentHandler->render(
                         new ControllerReference(
-                            'ng_content:embedAction',
+                            'ng_content::embedAction',
                             [
                                 'content' => $content,
                                 'viewType' => $view,
@@ -99,7 +99,7 @@ class EmbedToHtml5 extends BaseEmbedToHtml5
 
                     $embedContent = $this->fragmentHandler->render(
                         new ControllerReference(
-                            'ng_content:embedAction',
+                            'ng_content::embedAction',
                             [
                                 'content' => $location->content,
                                 'location' => $location,

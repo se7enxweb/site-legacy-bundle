@@ -93,6 +93,7 @@ final class EmbedToHtml5Test extends TestCase
         self::assertSame('<p>The embedded item</p>', $document->getElementsByTagName('embed')->item(0)?->textContent);
         self::assertCount(1, $rendered);
         self::assertInstanceOf(ControllerReference::class, $rendered[0]);
+        self::assertSame('ng_content::embedAction', $rendered[0]->controller);
 
         return $rendered[0];
     }
