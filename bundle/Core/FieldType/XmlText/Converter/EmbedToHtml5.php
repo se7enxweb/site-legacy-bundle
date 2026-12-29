@@ -10,9 +10,9 @@ use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException as APINotFoundE
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo as APIVersionInfo;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
-use Netgen\EzPlatformSiteApi\API\Values\Content;
-use Netgen\EzPlatformSiteApi\API\Values\Location;
 use eZ\Publish\Core\FieldType\XmlText\Converter\EmbedToHtml5 as BaseEmbedToHtml5;
+use Netgen\IbexaSiteApi\API\Values\Content;
+use Netgen\IbexaSiteApi\API\Values\Location;
 use Netgen\IbexaSiteApi\Core\Traits\SiteAwareTrait;
 use Psr\Log\NullLogger;
 use Symfony\Component\HttpKernel\Controller\ControllerReference;
@@ -69,7 +69,7 @@ class EmbedToHtml5 extends BaseEmbedToHtml5
 
                     $embedContent = $this->fragmentHandler->render(
                         new ControllerReference(
-                            'ng_content:embedAction',
+                            'ng_content::embedAction',
                             [
                                 'content' => $content,
                                 'viewType' => $view,
@@ -99,7 +99,7 @@ class EmbedToHtml5 extends BaseEmbedToHtml5
 
                     $embedContent = $this->fragmentHandler->render(
                         new ControllerReference(
-                            'ng_content:embedAction',
+                            'ng_content::embedAction',
                             [
                                 'content' => $location->content,
                                 'location' => $location,
