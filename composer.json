@@ -17,7 +17,7 @@
         "se7enxweb/site-bundle": "^3.0",
         "se7enxweb/metadata-bundle": "^4.0.1",
         "se7enxweb/ibexa-legacy-bridge": "^4.0.0",
-        "ezsystems/eztags-ls": "^2.2.2",
+        "se7enxweb/eztags": "^2.4.25",
         "se7enxweb/ngsymfonytools": "^4.0",
         "se7enxweb/ezplatformsearch": "^2.0.0",
         "se7enxweb/enhancedselection2": "^2.1.12",
